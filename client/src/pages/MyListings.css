@@ -1,0 +1,492 @@
+
+.my-listings-page {
+  min-height: 100vh;
+  padding: 55px 0 90px;
+  background: #fffaf6;
+  color: #292521;
+}
+
+.my-listings-container {
+  width: min(1180px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+.my-listings-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 25px;
+  margin-bottom: 35px;
+}
+
+.my-listings-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #eb7539;
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: 1.5px;
+}
+
+.my-listings-heading h1 {
+  margin: 14px 0 10px;
+  font-size: clamp(35px, 5vw, 48px);
+  font-weight: 850;
+  letter-spacing: -1.8px;
+}
+
+.my-listings-heading h1 span {
+  color: #ed783c;
+}
+
+.my-listings-heading p {
+  max-width: 570px;
+  margin: 0;
+  color: #81776f;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.my-listings-create-btn {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 19px;
+  border: 0;
+  border-radius: 12px;
+  background: #ef783a;
+  color: white;
+  font-size: 13px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.my-listings-create-btn:hover {
+  background: #dc6429;
+  transform: translateY(-2px);
+}
+
+.my-listings-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.my-listings-stat {
+  position: relative;
+  display: flex;
+  min-height: 112px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 9px;
+  padding: 20px;
+  border: 1px solid #f0e5dc;
+  border-radius: 17px;
+  background: white;
+}
+
+.my-listings-stat > span {
+  color: #8b8179;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.my-listings-stat strong {
+  color: #292521;
+  font-size: 27px;
+  font-weight: 850;
+}
+
+.my-listings-stat > svg {
+  position: absolute;
+  top: 21px;
+  right: 19px;
+  color: #ed793d;
+}
+
+.my-listings-toolbar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 19px;
+}
+
+.my-listings-search {
+  display: flex;
+  min-height: 48px;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  padding: 0 15px;
+  border: 1px solid #eee4dc;
+  border-radius: 12px;
+  background: white;
+  color: #9a8e84;
+}
+
+.my-listings-search input {
+  width: 100%;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #292521;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.my-listings-refresh {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border: 1px solid #eee4dc;
+  border-radius: 12px;
+  background: white;
+  color: #e87539;
+  cursor: pointer;
+}
+
+.my-listings-refresh:disabled {
+  opacity: 0.5;
+}
+
+.my-listings-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 27px;
+}
+
+.my-listings-filters button {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 14px;
+  border: 1px solid #eee4dc;
+  border-radius: 10px;
+  background: white;
+  color: #746a62;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.my-listings-filters button span {
+  display: grid;
+  min-width: 21px;
+  height: 21px;
+  place-items: center;
+  border-radius: 7px;
+  background: #f5eee8;
+  color: #746a62;
+  font-size: 10px;
+}
+
+.my-listings-filters button.active {
+  border-color: #ef783a;
+  background: #fff1e8;
+  color: #e56c31;
+}
+
+.my-listings-filters button.active span {
+  background: #fce0cf;
+  color: #df692e;
+}
+
+.my-listings-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.my-listing-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #eee4dc;
+  border-radius: 17px;
+  background: white;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.my-listing-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(58, 37, 22, 0.08);
+}
+
+.my-listing-image {
+  position: relative;
+  height: 205px;
+  overflow: hidden;
+  background: #f5eee8;
+}
+
+.my-listing-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.my-listing-no-image {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  color: #d1b8a7;
+}
+
+.my-listing-status {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 7px 11px;
+  border-radius: 8px;
+  background: #eaf8ee;
+  color: #27864a;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.my-listing-status.reserved {
+  background: #fff4dc;
+  color: #a87316;
+}
+
+.my-listing-status.sold {
+  background: #eeeafa;
+  color: #7559b3;
+}
+
+.my-listing-content {
+  padding: 18px;
+}
+
+.my-listing-category {
+  color: #e9773a;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
+
+.my-listing-content h3 {
+  min-height: 42px;
+  margin: 9px 0;
+  overflow: hidden;
+  color: #302a25;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.my-listing-price {
+  color: #2c2723;
+  font-size: 21px;
+  font-weight: 850;
+}
+
+.my-listing-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.my-listing-meta span {
+  padding: 6px 9px;
+  border-radius: 7px;
+  background: #f8f3ef;
+  color: #82766d;
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.my-listing-views {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 15px;
+  color: #958980;
+  font-size: 11px;
+}
+
+.my-listing-views span {
+  margin-left: auto;
+}
+
+.my-listing-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 17px;
+  padding-top: 15px;
+  border-top: 1px solid #f1e9e3;
+}
+
+.my-listing-actions button {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.my-listing-view-btn {
+  flex: 1;
+  border: 0;
+  background: #fff0e7;
+  color: #e56d31;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.my-listing-view-btn:hover {
+  background: #ffe3d3;
+}
+
+.my-listing-edit-btn,
+.my-listing-delete-btn {
+  width: 39px;
+  border: 1px solid #eee4dc;
+  background: white;
+  color: #776b61;
+}
+
+.my-listing-edit-btn:hover {
+  border-color: #ef783a;
+  color: #e56d31;
+}
+
+.my-listing-delete-btn:hover {
+  border-color: #e4aaa5;
+  color: #d64f43;
+}
+
+.my-listing-delete-btn:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.my-listings-state,
+.my-listings-empty {
+  display: flex;
+  min-height: 310px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 35px 20px;
+  border: 1px solid #eee4dc;
+  border-radius: 18px;
+  background: white;
+  text-align: center;
+}
+
+.my-listings-state > svg {
+  color: #ed793d;
+}
+
+.my-listings-state h3,
+.my-listings-empty h3 {
+  margin: 17px 0 8px;
+  color: #302a25;
+  font-size: 19px;
+}
+
+.my-listings-state p,
+.my-listings-empty p {
+  max-width: 430px;
+  margin: 0 0 20px;
+  color: #8b8179;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.my-listings-error > svg {
+  color: #d65348;
+}
+
+.my-listings-error button {
+  padding: 10px 17px;
+  border: 0;
+  border-radius: 9px;
+  background: #ef783a;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.my-listings-empty-icon {
+  display: grid;
+  width: 75px;
+  height: 75px;
+  place-items: center;
+  border-radius: 22px;
+  background: #fff0e7;
+  color: #e97538;
+}
+
+.my-listings-empty .my-listings-create-btn {
+  margin-top: 5px;
+}
+
+.my-listings-spinner {
+  animation: my-listings-spin 0.9s linear infinite;
+}
+
+@keyframes my-listings-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 950px) {
+  .my-listings-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .my-listings-page {
+    padding: 35px 0 65px;
+  }
+
+  .my-listings-container {
+    width: calc(100% - 26px);
+  }
+
+  .my-listings-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .my-listings-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .my-listings-stat {
+    min-height: 95px;
+    padding: 15px;
+  }
+
+  .my-listings-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .my-listing-image {
+    height: 230px;
+  }
+
+  .my-listings-filters {
+    gap: 7px;
+  }
+
+  .my-listings-filters button {
+    padding: 8px 10px;
+  }
+}

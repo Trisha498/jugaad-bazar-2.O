@@ -1,0 +1,49 @@
+
+.message-seller-wrapper {
+  width: 100%;
+}
+
+.message-seller-button {
+  width: 100%;
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 18px;
+  border: 1px solid #f07835;
+  border-radius: 11px;
+  background: #fff;
+  color: #ed7433;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.message-seller-button:hover:not(:disabled) {
+  background: #fff1e8;
+  transform: translateY(-1px);
+}
+
+.message-seller-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.message-seller-spinner {
+  animation: message-seller-spin 1s linear infinite;
+}
+
+@keyframes message-seller-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.message-seller-error {
+  margin: 7px 0 0;
+  color: #d33b3b;
+  font-size: 11px;
+}

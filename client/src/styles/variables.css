@@ -1,0 +1,104 @@
+
+:root {
+  /* Brand Colors */
+  --primary: #f07824;
+  --primary-dark: #dc6418;
+  --primary-light: #fff0e5;
+  --primary-soft: #fff7f1;
+
+  /* Secondary Colors */
+  --secondary: #242424;
+  --secondary-light: #454545;
+
+  /* Background Colors */
+  --background: #f8f8fa;
+  --surface: #ffffff;
+  --surface-hover: #fafafa;
+
+  /* Text Colors */
+  --text-primary: #242424;
+  --text-secondary: #737373;
+  --text-muted: #a0a0a0;
+  --text-white: #ffffff;
+
+  /* Status Colors */
+  --success: #16834a;
+  --success-light: #e8f8ee;
+
+  --danger: #dc3545;
+  --danger-light: #fff0f0;
+
+  --warning: #d99519;
+  --warning-light: #fff6df;
+
+  --info: #3478c7;
+  --info-light: #eaf3ff;
+
+  /* Borders */
+  --border: #e9e9ed;
+  --border-light: #f1f1f3;
+  --border-dark: #d8d8dd;
+
+  /* Typography */
+  --font-primary: "Inter", "Segoe UI", Arial, sans-serif;
+
+  /* Font Sizes */
+  --text-xs: 0.7rem;
+  --text-sm: 0.8rem;
+  --text-base: 0.9rem;
+  --text-md: 1rem;
+  --text-lg: 1.15rem;
+  --text-xl: 1.4rem;
+  --text-2xl: 1.8rem;
+  --text-3xl: 2.2rem;
+
+  /* Font Weights */
+  --font-normal: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+  --font-extrabold: 800;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* Border Radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-2xl: 26px;
+  --radius-full: 999px;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 5px 18px rgba(0, 0, 0, 0.07);
+  --shadow-lg: 0 12px 35px rgba(0, 0, 0, 0.09);
+  --shadow-orange: 0 8px 22px rgba(240, 120, 36, 0.18);
+
+  /* Layout */
+  --container-width: 1200px;
+  --navbar-height: 72px;
+  --sidebar-width: 260px;
+
+  /* Transitions */
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.25s ease;
+  --transition-slow: 0.4s ease;
+
+  /* Z-index */
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-navbar: 300;
+  --z-overlay: 900;
+  --z-modal: 1000;
+  --z-toast: 1100;
+}

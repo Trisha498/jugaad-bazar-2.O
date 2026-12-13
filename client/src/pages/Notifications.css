@@ -1,0 +1,239 @@
+
+.notifications-page {
+  min-height: 100vh;
+  padding: 40px max(4%, calc((100% - 1000px) / 2)) 70px;
+  background: #faf9f7;
+  color: #382f29;
+}
+
+.notifications-page-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.notifications-page-header > div > span {
+  color: #e76b32;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+}
+
+.notifications-page-header h1 {
+  margin: 9px 0 6px;
+  font-size: 31px;
+  font-weight: 950;
+  letter-spacing: -1px;
+}
+
+.notifications-page-header p {
+  margin: 0;
+  color: #92877e;
+  font-size: 11px;
+}
+
+.notifications-read-all {
+  min-height: 37px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border: 0;
+  border-radius: 8px;
+  background: #fff0e7;
+  color: #e76b32;
+  font-size: 10px;
+  font-weight: 850;
+  cursor: pointer;
+}
+
+.notifications-summary {
+  margin: 26px 0 15px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #eee7df;
+  border-radius: 10px;
+  background: #fff;
+  color: #e76b32;
+}
+
+.notifications-summary span {
+  color: #544a41;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.notifications-summary strong {
+  margin-left: auto;
+  color: #958a80;
+  font-size: 10px;
+}
+
+.notifications-page-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.notifications-page-item {
+  padding: 17px;
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  border: 1px solid #eee8e1;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.notifications-page-item.unread {
+  border-left: 3px solid #e76b32;
+  background: #fffdfa;
+}
+
+.notifications-page-icon {
+  width: 39px;
+  height: 39px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff0e7;
+  color: #e76b32;
+}
+
+.notifications-page-content {
+  min-width: 0;
+  flex: 1;
+}
+
+.notifications-page-content > strong {
+  color: #40362e;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.notifications-page-content p {
+  margin: 5px 0;
+  color: #82776e;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.notifications-page-content > span {
+  color: #a1978d;
+  font-size: 9px;
+}
+
+.notifications-open-link {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #e76b32;
+  font-size: 10px;
+  font-weight: 850;
+  text-decoration: none;
+}
+
+.notifications-page-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.notifications-page-actions button {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 7px;
+  background: #f8f5f1;
+  color: #8e8278;
+  cursor: pointer;
+}
+
+.notifications-page-actions button:hover {
+  background: #fff0e7;
+  color: #e76b32;
+}
+
+.notifications-page-loading,
+.notifications-page-empty {
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #e76b32;
+  text-align: center;
+}
+
+.notifications-page-empty h2 {
+  margin: 0;
+  color: #41372f;
+  font-size: 18px;
+}
+
+.notifications-page-empty p {
+  color: #948a80;
+  font-size: 11px;
+}
+
+.notifications-page-empty a {
+  padding: 10px 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border-radius: 8px;
+  background: #ed6a2d;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 850;
+  text-decoration: none;
+}
+
+.notifications-error {
+  padding: 12px;
+  display: flex;
+  justify-content: space-between;
+  border-radius: 8px;
+  background: #fff0ee;
+  color: #bf5348;
+  font-size: 10px;
+}
+
+.notifications-error button {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .notifications-page {
+    padding: 28px 4% 55px;
+  }
+
+  .notifications-page-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .notifications-page-header h1 {
+    font-size: 26px;
+  }
+
+  .notifications-page-item {
+    padding: 12px;
+    gap: 9px;
+  }
+
+  .notifications-page-icon {
+    width: 33px;
+    height: 33px;
+  }
+}

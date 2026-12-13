@@ -1,0 +1,17 @@
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Backend uploads
+server/uploads/*
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Logs
+*.log
