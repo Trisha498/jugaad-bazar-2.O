@@ -1,8 +1,10 @@
+
 import User from "../models/User.js";
 import Product from "../models/Product.js";
 import Review from "../models/Review.js";
 import Order from "../models/Order.js";
 import Exchange from "../models/Exchange.js";
+import uploadToCloudinary from "../utils/uploadToCloudinary.js";
 
 const formatProfile = (user) => ({
   _id: user._id,
@@ -21,9 +23,7 @@ const formatProfile = (user) => ({
   createdAt: user.createdAt,
 });
 
-// @desc    Get logged-in user's profile
-// @route   GET /api/profile/me
-// @access  Private
+// GET LOGGED-IN USER'S PROFILE
 export const getMyProfile = async (req, res) => {
   const user = await User.findById(req.user._id);
 
@@ -64,9 +64,7 @@ export const getMyProfile = async (req, res) => {
   });
 };
 
-// @desc    Update logged-in user's profile
-// @route   PATCH /api/profile/me
-// @access  Private
+// UPDATE LOGGED-IN USER'S PROFILE
 export const updateMyProfile = async (req, res) => {
   const allowedFields = [
     "name",
@@ -151,43 +149,51 @@ export const updateMyProfile = async (req, res) => {
   });
 };
 
-// @desc    Upload profile avatar
-// @route   PATCH /api/profile/avatar
-// @access  Private
+// UPLOAD PROFILE AVATAR
 export const uploadAvatar = async (req, res) => {
-  if (!req.file) {
-    return res.status(400).json({
+  try {
+    if (!req.file) {
+      return res.status(400).json({
+        success: false,
+        message: "Please select a profile image.",
+      });
+    }
+
+    const result = await uploadToCloudinary(
+      req.file.buffer,
+      "jugaad-bazaar/avatars"
+    );
+
+    const user = await User.findByIdAndUpdate(
+      req.user._id,
+      { $set: { avatar: result.secure_url } },
+      { new: true }
+    );
+
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message: "User profile not found.",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: "Profile picture updated successfully.",
+      avatar: user.avatar,
+      profile: formatProfile(user),
+    });
+  } catch (error) {
+    console.error("Avatar upload error:", error);
+
+    return res.status(500).json({
       success: false,
-      message: "Please select a profile image.",
+      message: "Unable to upload profile picture.",
     });
   }
-
-  const avatarUrl = `/uploads/${req.file.filename}`;
-
-  const user = await User.findByIdAndUpdate(
-    req.user._id,
-    { $set: { avatar: avatarUrl } },
-    { new: true }
-  );
-
-  if (!user) {
-    return res.status(404).json({
-      success: false,
-      message: "User profile not found.",
-    });
-  }
-
-  return res.status(200).json({
-    success: true,
-    message: "Profile picture updated successfully.",
-    avatar: user.avatar,
-    profile: formatProfile(user),
-  });
 };
 
-// @desc    Get a public student profile
-// @route   GET /api/profile/user/:userId
-// @access  Public
+// GET PUBLIC STUDENT PROFILE
 export const getPublicProfile = async (req, res) => {
   const user = await User.findById(req.params.userId).select(
     "name college course avatar bio city role isVerified verificationStatus ratingAverage ratingCount createdAt"
@@ -223,9 +229,7 @@ export const getPublicProfile = async (req, res) => {
   });
 };
 
-// @desc    Submit college verification request
-// @route   POST /api/profile/verification
-// @access  Private
+// SUBMIT COLLEGE VERIFICATION REQUEST
 export const requestCollegeVerification = async (req, res) => {
   const { collegeEmail, studentId } = req.body;
 
@@ -292,9 +296,7 @@ export const requestCollegeVerification = async (req, res) => {
   });
 };
 
-// @desc    Get own college verification status
-// @route   GET /api/profile/verification
-// @access  Private
+// GET OWN COLLEGE VERIFICATION STATUS
 export const getVerificationStatus = async (req, res) => {
   const user = await User.findById(req.user._id).select(
     "college collegeEmail verificationStatus verificationRequestedAt verificationRejectionReason isVerified"

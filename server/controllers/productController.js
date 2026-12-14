@@ -2,6 +2,7 @@
 import mongoose from "mongoose";
 import Product from "../models/Product.js";
 import Category from "../models/Category.js";
+import uploadToCloudinary from "../utils/uploadToCloudinary.js";
 
 const legacyCategories = [
   "Books",
@@ -36,8 +37,21 @@ const statusValues = {
   removed: ["removed", "Removed"],
 };
 
-const getUploadedImages = (files = []) =>
-  files.map((file) => `/uploads/${file.filename}`);
+// Upload images to Cloudinary.
+const getUploadedImages = async (files = []) => {
+  if (!files.length) return [];
+
+  const uploadedImages = await Promise.all(
+    files.map((file) =>
+      uploadToCloudinary(
+        file.buffer,
+        "jugaad-bazaar/products"
+      )
+    )
+  );
+
+  return uploadedImages.map((image) => image.secure_url);
+};
 
 const escapeRegex = (value) =>
   String(value).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -261,21 +275,22 @@ export const createProduct = async (req, res, next) => {
     }
 
     const categoryName = await resolveCategoryName(category);
-    const images = getUploadedImages(req.files);
 
-    if (!images.length) {
+    if (!req.files?.length) {
       return res.status(400).json({
         success: false,
         message: "Please upload at least one product image.",
       });
     }
 
-    if (images.length > 5) {
+    if (req.files.length > 5) {
       return res.status(400).json({
         success: false,
         message: "Maximum 5 product images are allowed.",
       });
     }
+
+    const images = await getUploadedImages(req.files);
 
     const product = await Product.create({
       title: title.trim(),
@@ -331,7 +346,6 @@ export const getProducts = async (req, res, next) => {
       status: { $in: statusValues.available },
     };
 
-    // SEARCH: title, description and category
     if (search?.trim()) {
       const searchRegex = new RegExp(
         escapeRegex(search.trim()),
@@ -734,14 +748,16 @@ export const updateProduct = async (req, res, next) => {
       product.images = retainedImages;
     }
 
-    const newImages = getUploadedImages(req.files);
+    const uploadedFiles = req.files || [];
 
-    if (product.images.length + newImages.length > 5) {
+    if (product.images.length + uploadedFiles.length > 5) {
       return res.status(400).json({
         success: false,
         message: "Maximum 5 product images are allowed.",
       });
     }
+
+    const newImages = await getUploadedImages(uploadedFiles);
 
     product.images = [...product.images, ...newImages];
 
