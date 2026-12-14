@@ -6,7 +6,7 @@ import generateToken from "../utils/generateToken.js";
 const getCookieOptions = () => ({
   httpOnly: true,
   secure: process.env.NODE_ENV === "production",
-  sameSite: "lax",
+  sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
   maxAge: 7 * 24 * 60 * 60 * 1000,
   path: "/",
 });
@@ -35,15 +35,8 @@ const formatUser = (user) => ({
 // REGISTER
 export const registerUser = async (req, res, next) => {
   try {
-    const {
-      name,
-      email,
-      password,
-      college,
-      course,
-    } = req.body;
+    const { name, email, password, college, course } = req.body;
 
-    // Required field validation
     if (!name || !email || !password) {
       return res.status(400).json({
         success: false,
@@ -52,8 +45,6 @@ export const registerUser = async (req, res, next) => {
     }
 
     const normalizedEmail = email.trim().toLowerCase();
-
-    // Basic email validation
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     if (!emailPattern.test(normalizedEmail)) {
@@ -77,7 +68,6 @@ export const registerUser = async (req, res, next) => {
       });
     }
 
-    // Check duplicate email
     const existingUser = await User.findOne({
       email: normalizedEmail,
     });
@@ -89,7 +79,6 @@ export const registerUser = async (req, res, next) => {
       });
     }
 
-    // Always create a student account.
     const user = await User.create({
       name: name.trim(),
       email: normalizedEmail,
@@ -99,7 +88,6 @@ export const registerUser = async (req, res, next) => {
       role: "student",
     });
 
-    // Generate authentication cookie
     sendTokenCookie(res, user._id);
 
     return res.status(201).json({
@@ -133,7 +121,6 @@ export const loginUser = async (req, res, next) => {
 
     const normalizedEmail = email.trim().toLowerCase();
 
-    // Password is excluded by default in the User model.
     const user = await User.findOne({
       email: normalizedEmail,
     }).select("+password");
@@ -181,7 +168,7 @@ export const logoutUser = (req, res) => {
   res.clearCookie("token", {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
+    sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
     path: "/",
   });
 
