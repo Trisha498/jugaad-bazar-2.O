@@ -1,11 +1,18 @@
 
+/* ================================
+   DASHBOARD LAYOUT
+================================ */
+
 .dashboard-layout {
   min-height: 100vh;
   display: flex;
-  background: #f8f7f4;
+  background: #faf9f6;
+  color: #242424;
 }
 
-/* Sidebar */
+/* ================================
+   SIDEBAR — DARK PREMIUM
+================================ */
 
 .dashboard-sidebar {
   position: sticky;
@@ -17,7 +24,8 @@
   flex-direction: column;
   padding: 30px 20px;
   background: #20201f;
-  color: #fff;
+  color: #ffffff;
+  border-right: 1px solid #30302e;
   overflow-y: auto;
 }
 
@@ -26,7 +34,7 @@
   align-items: center;
   gap: 11px;
   margin-bottom: 55px;
-  color: #fff;
+  color: #ffffff;
   font-family: "Space Grotesk", sans-serif;
   font-size: 23px;
   font-weight: 800;
@@ -44,12 +52,12 @@
   place-items: center;
   border-radius: 12px;
   background: #ff7134;
-  color: #fff;
+  color: #ffffff;
 }
 
 .dashboard-sidebar-heading {
   margin: 0 0 15px 12px;
-  color: #85817d;
+  color: #777773;
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 1.5px;
@@ -67,21 +75,21 @@
   gap: 13px;
   padding: 13px 14px;
   border-radius: 12px;
-  color: #b8b5b1;
+  color: #b8b8b3;
   font-size: 13px;
   font-weight: 600;
-  transition: 0.25s ease;
+  transition: background .25s ease, color .25s ease;
 }
 
 .dashboard-nav-link:hover {
   background: #30302e;
-  color: #fff;
+  color: #ffffff;
 }
 
 .dashboard-nav-link.active {
   background: #ff7134;
-  color: #fff;
-  box-shadow: 0 7px 20px rgba(255, 113, 52, 0.2);
+  color: #ffffff;
+  box-shadow: 0 5px 15px rgba(255, 113, 52, 0.16);
 }
 
 .dashboard-sidebar-bottom {
@@ -90,6 +98,7 @@
   gap: 8px;
   margin-top: auto;
   padding-top: 30px;
+  border-top: 1px solid #353532;
 }
 
 .dashboard-marketplace-link,
@@ -103,33 +112,37 @@
   border: none;
   border-radius: 11px;
   background: transparent;
-  color: #c4c0bc;
+  color: #b8b8b3;
   font-size: 12px;
   font-weight: 600;
   text-align: left;
-  transition: 0.2s ease;
+  transition: background .2s ease, color .2s ease;
 }
 
 .dashboard-marketplace-link:hover,
 .dashboard-home-link:hover {
   background: #30302e;
-  color: #fff;
+  color: #ffffff;
 }
 
 .dashboard-logout-button {
-  color: #ff9270;
+  color: #ff815d;
   cursor: pointer;
 }
 
 .dashboard-logout-button:hover {
   background: rgba(255, 113, 52, 0.12);
+  color: #ff9677;
 }
 
-/* Main content */
+/* ================================
+   MAIN CONTENT
+================================ */
 
 .dashboard-layout-main {
   min-width: 0;
   flex: 1;
+  background: #faf9f6;
 }
 
 .dashboard-topbar {
@@ -139,12 +152,12 @@
   justify-content: space-between;
   gap: 20px;
   padding: 20px 40px;
-  border-bottom: 1px solid #eae7e1;
-  background: #fff;
+  border-bottom: 1px solid #eee7e0;
+  background: #ffffff;
 }
 
 .dashboard-topbar-label {
-  color: #a19b94;
+  color: #99918a;
   font-size: 9px;
   font-weight: 800;
   letter-spacing: 1.5px;
@@ -152,7 +165,7 @@
 
 .dashboard-topbar h2 {
   margin-top: 6px;
-  color: #252525;
+  color: #29231f;
   font-size: 21px;
 }
 
@@ -162,23 +175,28 @@
   gap: 9px;
   padding: 11px 17px;
   border-radius: 50px;
-  background: #fff0e8;
-  color: #e9632d;
+  background: #fff0e7;
+  color: #df6029;
   font-size: 12px;
   font-weight: 700;
-  transition: 0.2s ease;
+  transition: .2s ease;
 }
 
 .dashboard-topbar-button:hover {
-  background: #ff7134;
+  background: #ed6b32;
   color: #fff;
 }
 
 .dashboard-layout-content {
+  min-height: calc(100vh - 100px);
   padding: 35px 40px 50px;
+  background: #faf9f6;
+  color: #242424;
 }
 
-/* Responsive */
+/* ================================
+   RESPONSIVE
+================================ */
 
 @media (max-width: 1000px) {
   .dashboard-sidebar {
@@ -206,6 +224,8 @@
     height: auto;
     padding: 17px 16px;
     overflow: visible;
+    border-right: none;
+    border-bottom: 1px solid #353532;
   }
 
   .dashboard-brand {
@@ -241,7 +261,6 @@
     flex-wrap: wrap;
     margin-top: 12px;
     padding-top: 10px;
-    border-top: 1px solid #393937;
   }
 
   .dashboard-marketplace-link,
@@ -262,6 +281,7 @@
   }
 
   .dashboard-layout-content {
+    min-height: calc(100vh - 80px);
     padding: 23px 16px 35px;
   }
 }

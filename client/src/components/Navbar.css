@@ -4,9 +4,9 @@
   top: 0;
   z-index: 900;
   width: 100%;
-  background: rgba(255, 255, 255, .97);
-  border-bottom: 1px solid #f0e9e3;
-  backdrop-filter: blur(14px);
+  background: rgba(255, 255, 255, 0.97);
+  border-bottom: 1px solid #eee7e0;
+  backdrop-filter: blur(16px);
 }
 
 .navbar-container {
@@ -48,7 +48,6 @@
 
 .navbar-logo-text > span {
   color: #ed6b32;
-  display: inline;
 }
 
 .navbar-logo-text small {
@@ -61,15 +60,21 @@
 
 .navbar-search {
   width: min(320px, 25vw);
-  height: 39px;
+  height: 40px;
   padding: 0 6px 0 12px;
   display: flex;
   align-items: center;
   gap: 8px;
   border: 1px solid #eee7e0;
-  border-radius: 9px;
+  border-radius: 10px;
   background: #faf9f7;
   color: #a3988e;
+  transition: .2s;
+}
+
+.navbar-search:focus-within {
+  border-color: #ed6b32;
+  box-shadow: 0 0 0 3px rgba(237, 107, 50, .10);
 }
 
 .navbar-search input {
@@ -79,16 +84,22 @@
   outline: 0;
   background: transparent;
   color: #3b332d;
-  font-size: 10px;
+  font-size: 11px;
 }
 
-.navbar-search button {
-  padding: 8px 10px;
+.navbar-search input::placeholder,
+.navbar-mobile-search input::placeholder {
+  color: #a3988e;
+}
+
+.navbar-search button,
+.navbar-mobile-search button {
+  padding: 8px 11px;
   border: 0;
-  border-radius: 6px;
+  border-radius: 7px;
   background: #ed6b32;
   color: white;
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 850;
   cursor: pointer;
 }
@@ -101,7 +112,7 @@
 
 .navbar-links a {
   color: #74695f;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 750;
   text-decoration: none;
   transition: .2s;
@@ -115,7 +126,7 @@
 .navbar-actions {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 }
 
 .navbar-icon-link {
@@ -135,15 +146,15 @@
 }
 
 .navbar-sell-button {
-  min-height: 38px;
+  min-height: 39px;
   padding: 0 13px;
   display: flex;
   align-items: center;
   gap: 6px;
-  border-radius: 8px;
+  border-radius: 9px;
   background: #ed6b32;
   color: white;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 850;
   text-decoration: none;
   transition: .2s;
@@ -152,6 +163,7 @@
 .navbar-sell-button:hover,
 .navbar-register:hover {
   background: #d95724;
+  transform: translateY(-1px);
 }
 
 .navbar-profile {
@@ -196,16 +208,16 @@
   position: absolute;
   top: calc(100% + 12px);
   right: 0;
-  width: 215px;
+  width: 220px;
   padding: 8px;
   border: 1px solid #eee6df;
-  border-radius: 11px;
+  border-radius: 12px;
   background: white;
-  box-shadow: 0 14px 40px rgba(50, 38, 26, .14);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, .14);
 }
 
 .navbar-profile-info {
-  padding: 10px;
+  padding: 11px;
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -214,13 +226,13 @@
 
 .navbar-profile-info strong {
   color: #3e352e;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .navbar-profile-info span {
   overflow: hidden;
   color: #998d83;
-  font-size: 9px;
+  font-size: 10px;
   text-overflow: ellipsis;
 }
 
@@ -232,10 +244,10 @@
   align-items: center;
   gap: 9px;
   border: 0;
-  border-radius: 7px;
+  border-radius: 8px;
   background: transparent;
   color: #62574d;
-  font-size: 10px;
+  font-size: 11px;
   text-align: left;
   text-decoration: none;
   cursor: pointer;
@@ -250,7 +262,7 @@
 .navbar-logout {
   margin-top: 5px;
   border-top: 1px solid #f0ebe6;
-  border-radius: 0 0 7px 7px;
+  border-radius: 0 0 8px 8px;
   color: #d45b4f;
 }
 
@@ -262,17 +274,17 @@
 
 .navbar-login {
   color: #65594f;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 800;
   text-decoration: none;
 }
 
 .navbar-register {
   padding: 11px 15px;
-  border-radius: 8px;
+  border-radius: 9px;
   background: #ed6b32;
   color: white;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 850;
   text-decoration: none;
   transition: .2s;
@@ -282,6 +294,8 @@
 .navbar-mobile-menu {
   display: none;
 }
+
+/* Responsive */
 
 @media (max-width: 1050px) {
   .navbar-container {
@@ -325,27 +339,27 @@
     height: 38px;
     display: grid;
     place-items: center;
-    border: 0;
-    border-radius: 8px;
+    border: 1px solid #eee7e0;
+    border-radius: 10px;
     background: #fff1e8;
-    color: #e76b32;
+    color: #ed6b32;
     cursor: pointer;
   }
 
   .navbar-mobile-menu {
-    padding: 12px 4% 18px;
+    padding: 13px 4% 18px;
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 5px;
     border-top: 1px solid #f0e9e3;
     background: white;
   }
 
   .navbar-mobile-menu > a {
     padding: 11px 10px;
-    border-radius: 7px;
+    border-radius: 8px;
     color: #65594f;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 750;
     text-decoration: none;
   }
@@ -357,14 +371,14 @@
   }
 
   .navbar-mobile-search {
-    height: 40px;
+    height: 42px;
     margin-bottom: 9px;
     padding: 0 8px;
     display: flex;
     align-items: center;
     gap: 8px;
     border: 1px solid #eee7e0;
-    border-radius: 8px;
+    border-radius: 9px;
     background: #faf9f7;
     color: #a3988e;
   }
@@ -375,17 +389,8 @@
     border: 0;
     outline: 0;
     background: transparent;
-    font-size: 11px;
-  }
-
-  .navbar-mobile-search button {
-    padding: 7px 10px;
-    border: 0;
-    border-radius: 6px;
-    background: #ed6b32;
-    color: white;
-    font-size: 10px;
-    font-weight: 800;
+    color: #3b332d;
+    font-size: 12px;
   }
 
   .navbar-mobile-logout {
@@ -394,12 +399,13 @@
     align-items: center;
     gap: 8px;
     border: 0;
-    border-radius: 7px;
+    border-radius: 8px;
     background: transparent;
     color: #d45b4f;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 800;
     text-align: left;
+    cursor: pointer;
   }
 }
 
@@ -416,4 +422,30 @@
   .navbar-container {
     width: 92%;
   }
+}
+/* Admin Panel Link */
+
+.navbar-links .navbar-admin-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 12px;
+  border: 1px solid #f4c7ad;
+  border-radius: 8px;
+  background: #fff1e8;
+  color: #e76b32;
+  font-weight: 850;
+  white-space: nowrap;
+}
+
+.navbar-links .navbar-admin-link:hover,
+.navbar-links .navbar-admin-link.active {
+  background: #ed6b32;
+  color: #ffffff;
+}
+
+.navbar-mobile-menu > a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }

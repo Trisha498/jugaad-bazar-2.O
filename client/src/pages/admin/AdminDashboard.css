@@ -55,6 +55,7 @@
 }
 
 .admin-welcome-card {
+  position: relative;
   min-height: 155px;
   margin-bottom: 22px;
   padding: 25px 30px;
@@ -62,9 +63,52 @@
   align-items: center;
   justify-content: space-between;
   overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 13px;
-  background: linear-gradient(110deg, #302c35, #51404a);
-  color: white;
+  background: linear-gradient(110deg, #211e25 0%, #39313a 55%, #51404a 100%);
+  color: #ffffff;
+}
+
+.admin-welcome-card > div:first-child {
+  position: relative;
+  z-index: 2;
+}
+
+.admin-welcome-card > div:first-child > span {
+  display: inline-block;
+  color: #ffad80;
+  font-size: 10px;
+  font-weight: 950;
+  letter-spacing: 1.8px;
+}
+
+.admin-welcome-card h2 {
+  margin: 10px 0 8px;
+  color: #ffffff;
+  font-size: 25px;
+  font-weight: 950;
+  letter-spacing: -0.6px;
+}
+
+.admin-welcome-card p {
+  margin: 0;
+  color: #e5dce3;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.admin-welcome-icon {
+  width: 80px;
+  height: 80px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 23px;
+  background: rgba(255, 255, 255, 0.10);
+  color: #ffad80;
+  transform: rotate(-8deg);
 }
 
 .admin-welcome-card > div:first-child > span {

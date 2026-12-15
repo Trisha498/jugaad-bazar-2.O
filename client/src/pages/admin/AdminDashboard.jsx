@@ -29,28 +29,65 @@ const AdminDashboard = () => {
       setLoading(true);
       setError("");
 
-      const response = await api.get("/admin/dashboard");
-      const data = response.data || {};
+      const [dashboardResult, productsResult] =
+        await Promise.allSettled([
+          api.get("/admin/dashboard"),
+          api.get("/admin/products", {
+            params: { page: 1, limit: 6 },
+          }),
+        ]);
+
+      // Dashboard analytics
+      if (dashboardResult.status === "rejected") {
+        throw dashboardResult.reason;
+      }
+
+      const responseData =
+        dashboardResult.value.data || {};
+
       const dashboard =
-        data.dashboard ||
-        data.data?.dashboard ||
-        data.data ||
-        data;
+        responseData.dashboard ||
+        responseData.data?.dashboard ||
+        responseData.data ||
+        responseData;
 
-      setStats(dashboard.stats || dashboard);
+      // Backend returns statistics, not stats
+      setStats(
+        dashboard.statistics ||
+        dashboard.stats ||
+        dashboard
+      );
 
+      // Recent students
       setRecentUsers(
-        dashboard.recentUsers ||
-        dashboard.users ||
-        []
+        Array.isArray(dashboard.recentUsers)
+          ? dashboard.recentUsers
+          : dashboard.users || []
       );
 
-      setRecentProducts(
-        dashboard.recentProducts ||
-        dashboard.products ||
-        []
-      );
+      // Recent products
+      if (productsResult.status === "fulfilled") {
+        const productData =
+          productsResult.value.data || {};
+
+        const productResponse =
+          productData.data || productData;
+
+        setRecentProducts(
+          productResponse.products ||
+          productResponse.recentProducts ||
+          []
+        );
+      } else {
+        setRecentProducts(
+          dashboard.recentProducts ||
+          dashboard.products ||
+          []
+        );
+      }
     } catch (err) {
+      console.error("Admin dashboard error:", err);
+
       setError(
         err.response?.data?.message ||
         "Unable to load admin dashboard."
@@ -125,14 +162,21 @@ const AdminDashboard = () => {
     <main className="admin-dashboard">
       <header className="admin-dashboard-header">
         <div>
-          <span className="admin-eyebrow">ADMIN CONTROL CENTER</span>
+          <span className="admin-eyebrow">
+            ADMIN CONTROL CENTER
+          </span>
+
           <h1>Dashboard Overview</h1>
-          <p>Monitor and manage your student marketplace.</p>
+
+          <p>
+            Monitor and manage your student marketplace.
+          </p>
         </div>
 
         <button
           className="admin-refresh-button"
           onClick={loadDashboard}
+          disabled={loading}
         >
           <Activity size={16} />
           Refresh
@@ -143,14 +187,19 @@ const AdminDashboard = () => {
         <div className="admin-error">
           <AlertCircle size={17} />
           <span>{error}</span>
-          <button onClick={loadDashboard}>Retry</button>
+
+          <button onClick={loadDashboard}>
+            Retry
+          </button>
         </div>
       )}
 
       <section className="admin-welcome-card">
         <div>
           <span>JUGAAD BAZAAR ADMIN</span>
+
           <h2>Manage your marketplace.</h2>
+
           <p>
             Keep the student community safe, active and trustworthy.
           </p>
@@ -161,6 +210,7 @@ const AdminDashboard = () => {
         </div>
       </section>
 
+      {/* Statistics */}
       <section className="admin-stats-grid">
         {cards.map((card) => {
           const Icon = card.icon;
@@ -177,6 +227,7 @@ const AdminDashboard = () => {
 
               <div className="admin-stat-content">
                 <span>{card.title}</span>
+
                 <strong>
                   {Number(card.value || 0).toLocaleString("en-IN")}
                 </strong>
@@ -191,7 +242,9 @@ const AdminDashboard = () => {
         })}
       </section>
 
+      {/* Recent Students and Listings */}
       <section className="admin-dashboard-columns">
+        {/* Recent Students */}
         <div className="admin-panel-card">
           <div className="admin-panel-heading">
             <div>
@@ -222,8 +275,13 @@ const AdminDashboard = () => {
                   </div>
 
                   <div className="admin-recent-info">
-                    <strong>{item.name || "Student"}</strong>
-                    <span>{item.email || "No email available"}</span>
+                    <strong>
+                      {item.name || "Student"}
+                    </strong>
+
+                    <span>
+                      {item.email || "No email available"}
+                    </span>
                   </div>
 
                   <span
@@ -239,6 +297,7 @@ const AdminDashboard = () => {
           )}
         </div>
 
+        {/* Recent Listings */}
         <div className="admin-panel-card">
           <div className="admin-panel-heading">
             <div>
@@ -267,7 +326,10 @@ const AdminDashboard = () => {
                   </div>
 
                   <div className="admin-recent-info">
-                    <strong>{item.title || "Untitled listing"}</strong>
+                    <strong>
+                      {item.title || "Untitled listing"}
+                    </strong>
+
                     <span>
                       {item.category || "Uncategorized"} · ₹
                       {Number(item.price || 0).toLocaleString("en-IN")}
@@ -284,6 +346,7 @@ const AdminDashboard = () => {
         </div>
       </section>
 
+      {/* Quick Management */}
       <section className="admin-quick-actions">
         <h2>Quick Management</h2>
 

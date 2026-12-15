@@ -18,10 +18,12 @@ function AuthLayout() {
           </span>
         </Link>
 
-        <Link to="/" className="auth-layout-back">
-          <ArrowLeft size={16} />
-          Back to home
-        </Link>
+        <div className="auth-layout-header-actions">
+          <Link to="/" className="auth-layout-back">
+            <ArrowLeft size={16} />
+            Back to home
+          </Link>
+        </div>
       </header>
 
       <main className="auth-layout-content">

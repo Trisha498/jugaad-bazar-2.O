@@ -34,28 +34,49 @@ export const getMyProfile = async (req, res) => {
     });
   }
 
-  const [listingCount, reviewCount, completedOrders, completedExchanges] =
-    await Promise.all([
-      Product.countDocuments({
-        seller: user._id,
-        status: { $ne: "Removed" },
-      }),
-      Review.countDocuments({ reviewee: user._id }),
-      Order.countDocuments({
-        $or: [{ buyer: user._id }, { seller: user._id }],
-        status: "Completed",
-      }),
-      Exchange.countDocuments({
-        $or: [{ proposer: user._id }, { receiver: user._id }],
-        status: "Completed",
-      }),
-    ]);
+  const [listingCount, activeListingCount, soldCount, boughtCount,
+    reviewCount, completedOrders, completedExchanges] = await Promise.all([
+    Product.countDocuments({
+      seller: user._id,
+      status: { $nin: ["removed", "Removed"] },
+    }),
+
+    Product.countDocuments({
+      seller: user._id,
+      status: { $in: ["available", "Available"] },
+    }),
+
+    Order.countDocuments({
+      seller: user._id,
+      status: "Completed",
+    }),
+
+    Order.countDocuments({
+      buyer: user._id,
+      status: "Completed",
+    }),
+
+    Review.countDocuments({ reviewee: user._id }),
+
+    Order.countDocuments({
+      $or: [{ buyer: user._id }, { seller: user._id }],
+      status: "Completed",
+    }),
+
+    Exchange.countDocuments({
+      $or: [{ proposer: user._id }, { receiver: user._id }],
+      status: "Completed",
+    }),
+  ]);
 
   return res.status(200).json({
     success: true,
     profile: formatProfile(user),
     statistics: {
       listings: listingCount,
+      activeListings: activeListingCount,
+      productsSold: soldCount,
+      productsBought: boughtCount,
       reviews: reviewCount,
       completedOrders,
       completedExchanges,
@@ -66,14 +87,7 @@ export const getMyProfile = async (req, res) => {
 
 // UPDATE LOGGED-IN USER'S PROFILE
 export const updateMyProfile = async (req, res) => {
-  const allowedFields = [
-    "name",
-    "college",
-    "course",
-    "bio",
-    "city",
-  ];
-
+  const allowedFields = ["name", "college", "course", "bio", "city"];
   const updates = {};
 
   for (const field of allowedFields) {
@@ -89,13 +103,11 @@ export const updateMyProfile = async (req, res) => {
     }
   }
 
-  if (updates.name !== undefined) {
-    if (updates.name.length < 2 || updates.name.length > 60) {
-      return res.status(400).json({
-        success: false,
-        message: "Name must contain 2 to 60 characters.",
-      });
-    }
+  if (updates.name !== undefined && (updates.name.length < 2 || updates.name.length > 60)) {
+    return res.status(400).json({
+      success: false,
+      message: "Name must contain 2 to 60 characters.",
+    });
   }
 
   if (updates.college !== undefined && updates.college.length > 120) {
@@ -129,10 +141,7 @@ export const updateMyProfile = async (req, res) => {
   const user = await User.findByIdAndUpdate(
     req.user._id,
     { $set: updates },
-    {
-      new: true,
-      runValidators: true,
-    }
+    { new: true, runValidators: true }
   );
 
   if (!user) {
@@ -209,7 +218,7 @@ export const getPublicProfile = async (req, res) => {
   const [products, reviews] = await Promise.all([
     Product.find({
       seller: user._id,
-      status: "Available",
+      status: { $in: ["available", "Available"] },
     })
       .select("title images price category condition college city status")
       .sort({ createdAt: -1 })

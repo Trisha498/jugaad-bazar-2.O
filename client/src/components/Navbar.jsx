@@ -18,6 +18,7 @@ import {
   LogOut,
   ChevronDown,
   Plus,
+  ShieldCheck,
 } from "lucide-react";
 
 import { useAuth } from "../context/AuthContext";
@@ -31,6 +32,8 @@ const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
   const [searchText, setSearchText] = useState("");
+
+  const isAdmin = user?.role?.toLowerCase() === "admin";
 
   const handleSearch = (event) => {
     event.preventDefault();
@@ -73,7 +76,6 @@ const Navbar = () => {
   return (
     <header className="navbar">
       <div className="navbar-container">
-        {/* Logo */}
         <Link to="/" className="navbar-logo" onClick={closeMobile}>
           <span className="navbar-logo-icon">
             <ShoppingBag size={21} />
@@ -85,7 +87,6 @@ const Navbar = () => {
           </span>
         </Link>
 
-        {/* Desktop search */}
         <form className="navbar-search" onSubmit={handleSearch}>
           <Search size={17} />
 
@@ -99,22 +100,19 @@ const Navbar = () => {
           <button type="submit">Search</button>
         </form>
 
-        {/* Desktop navigation */}
         <nav className="navbar-links">
-          <NavLink to="/" end>
-            Home
-          </NavLink>
+          <NavLink to="/" end>Home</NavLink>
+          <NavLink to="/marketplace">Explore</NavLink>
+          <NavLink to="/exchange">Exchange</NavLink>
 
-          <NavLink to="/marketplace">
-            Explore
-          </NavLink>
-
-          <NavLink to="/exchange">
-            Exchange
-          </NavLink>
+          {isAdmin && (
+            <NavLink to="/admin" className="navbar-admin-link">
+              <ShieldCheck size={16} />
+              Admin Panel
+            </NavLink>
+          )}
         </nav>
 
-        {/* Right actions */}
         <div className="navbar-actions">
           {user ? (
             <>
@@ -165,58 +163,47 @@ const Navbar = () => {
                       <span>{user.email || "Student account"}</span>
                     </div>
 
-                    <Link
-                      to="/dashboard"
-                      onClick={() => setProfileOpen(false)}
-                    >
+                    {isAdmin && (
+                      <Link
+                        to="/admin"
+                        onClick={() => setProfileOpen(false)}
+                      >
+                        <ShieldCheck size={16} />
+                        Admin Panel
+                      </Link>
+                    )}
+
+                    <Link to="/dashboard" onClick={() => setProfileOpen(false)}>
                       <LayoutDashboard size={16} />
                       Dashboard
                     </Link>
 
-                    <Link
-                      to="/profile"
-                      onClick={() => setProfileOpen(false)}
-                    >
+                    <Link to="/profile" onClick={() => setProfileOpen(false)}>
                       <UserRound size={16} />
                       My Profile
                     </Link>
 
-                    <Link
-                      to="/wishlist"
-                      onClick={() => setProfileOpen(false)}
-                    >
+                    <Link to="/wishlist" onClick={() => setProfileOpen(false)}>
                       <Heart size={16} />
                       Wishlist
                     </Link>
 
-                    <Link
-                      to="/my-listings"
-                      onClick={() => setProfileOpen(false)}
-                    >
+                    <Link to="/my-listings" onClick={() => setProfileOpen(false)}>
                       <Package size={16} />
                       My Listings
                     </Link>
 
-                    <Link
-                      to="/my-orders"
-                      onClick={() => setProfileOpen(false)}
-                    >
+                    <Link to="/my-orders" onClick={() => setProfileOpen(false)}>
                       <ShoppingBag size={16} />
                       My Orders
                     </Link>
 
-                    <Link
-                      to="/notifications"
-                      onClick={() => setProfileOpen(false)}
-                    >
+                    <Link to="/notifications" onClick={() => setProfileOpen(false)}>
                       <MessageCircle size={16} />
                       Notifications
                     </Link>
 
-                    <button
-                      className="navbar-logout"
-                      onClick={handleLogout}
-                    >
+                    <button className="navbar-logout" onClick={handleLogout}>
                       <LogOut size={16} />
                       Logout
                     </button>
@@ -226,18 +213,12 @@ const Navbar = () => {
             </>
           ) : (
             <div className="navbar-auth-actions">
-              <Link to="/login" className="navbar-login">
-                Login
-              </Link>
-
-              <Link to="/register" className="navbar-register">
-                Get Started
-              </Link>
+              <Link to="/login" className="navbar-login">Login</Link>
+              <Link to="/register" className="navbar-register">Get Started</Link>
             </div>
           )}
         </div>
 
-        {/* Mobile menu button */}
         <button
           className="navbar-mobile-toggle"
           onClick={() => setMobileOpen((previous) => !previous)}
@@ -247,7 +228,6 @@ const Navbar = () => {
         </button>
       </div>
 
-      {/* Mobile menu */}
       {mobileOpen && (
         <div className="navbar-mobile-menu">
           <form className="navbar-mobile-search" onSubmit={handleSearch}>
@@ -263,69 +243,37 @@ const Navbar = () => {
             <button type="submit">Go</button>
           </form>
 
-          <NavLink to="/" end onClick={closeMobile}>
-            Home
-          </NavLink>
-
-          <NavLink to="/marketplace" onClick={closeMobile}>
-            Explore Marketplace
-          </NavLink>
-
-          <NavLink to="/exchange" onClick={closeMobile}>
-            Exchange
-          </NavLink>
+          <NavLink to="/" end onClick={closeMobile}>Home</NavLink>
+          <NavLink to="/marketplace" onClick={closeMobile}>Explore Marketplace</NavLink>
+          <NavLink to="/exchange" onClick={closeMobile}>Exchange</NavLink>
 
           {user ? (
             <>
-              <NavLink to="/dashboard" onClick={closeMobile}>
-                Dashboard
-              </NavLink>
+              {isAdmin && (
+                <NavLink to="/admin" onClick={closeMobile}>
+                  <ShieldCheck size={16} />
+                  Admin Panel
+                </NavLink>
+              )}
 
-              <NavLink to="/profile" onClick={closeMobile}>
-                My Profile
-              </NavLink>
+              <NavLink to="/dashboard" onClick={closeMobile}>Dashboard</NavLink>
+              <NavLink to="/profile" onClick={closeMobile}>My Profile</NavLink>
+              <NavLink to="/wishlist" onClick={closeMobile}>Wishlist</NavLink>
+              <NavLink to="/my-listings" onClick={closeMobile}>My Listings</NavLink>
+              <NavLink to="/my-orders" onClick={closeMobile}>My Orders</NavLink>
+              <NavLink to="/chat" onClick={closeMobile}>Messages</NavLink>
+              <NavLink to="/notifications" onClick={closeMobile}>Notifications</NavLink>
+              <NavLink to="/sell" onClick={closeMobile}>Sell an Item</NavLink>
 
-              <NavLink to="/wishlist" onClick={closeMobile}>
-                Wishlist
-              </NavLink>
-
-              <NavLink to="/my-listings" onClick={closeMobile}>
-                My Listings
-              </NavLink>
-
-              <NavLink to="/my-orders" onClick={closeMobile}>
-                My Orders
-              </NavLink>
-
-              <NavLink to="/chat" onClick={closeMobile}>
-                Messages
-              </NavLink>
-
-              <NavLink to="/notifications" onClick={closeMobile}>
-                Notifications
-              </NavLink>
-
-              <NavLink to="/sell" onClick={closeMobile}>
-                Sell an Item
-              </NavLink>
-
-              <button
-                className="navbar-mobile-logout"
-                onClick={handleLogout}
-              >
+              <button className="navbar-mobile-logout" onClick={handleLogout}>
                 <LogOut size={16} />
                 Logout
               </button>
             </>
           ) : (
             <>
-              <NavLink to="/login" onClick={closeMobile}>
-                Login
-              </NavLink>
-
-              <NavLink to="/register" onClick={closeMobile}>
-                Register
-              </NavLink>
+              <NavLink to="/login" onClick={closeMobile}>Login</NavLink>
+              <NavLink to="/register" onClick={closeMobile}>Register</NavLink>
             </>
           )}
         </div>

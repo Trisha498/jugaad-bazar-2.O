@@ -1,5 +1,10 @@
 
-import React, { useCallback, useEffect, useState } from "react";
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
 import { useSearchParams, Link } from "react-router-dom";
 import {
   Search,
@@ -16,6 +21,8 @@ import {
   AlertCircle,
   ChevronLeft,
   ChevronRight,
+  Sparkles,
+  ArrowUpRight,
 } from "lucide-react";
 
 import api from "../services/api";
@@ -59,6 +66,16 @@ const getImageUrl = (image) => {
 
 const formatPrice = (price) =>
   `₹${Number(price || 0).toLocaleString("en-IN")}`;
+
+const getCategoryName = (category) => {
+  if (!category) return "Other";
+
+  if (typeof category === "object") {
+    return category.name || "Other";
+  }
+
+  return category;
+};
 
 const Marketplace = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -269,7 +286,12 @@ const Marketplace = () => {
             )
           );
         }
-      } catch {
+      } catch (err) {
+        console.error(
+          "LOAD WISHLIST ERROR:",
+          err.response?.data || err
+        );
+
         if (!cancelled) setWishlistIds([]);
       }
     };
@@ -280,6 +302,37 @@ const Marketplace = () => {
       cancelled = true;
     };
   }, [user]);
+
+  // SMART PICKS
+  const smartPicks = useMemo(() => {
+    if (!products.length) return [];
+
+    if (filters.category) {
+      return products.slice(0, 3);
+    }
+
+    const categoryCounts = {};
+
+    products.forEach((product) => {
+      const categoryName = getCategoryName(product.category);
+
+      categoryCounts[categoryName] =
+        (categoryCounts[categoryName] || 0) + 1;
+    });
+
+    const topCategory = Object.entries(categoryCounts).sort(
+      (a, b) => b[1] - a[1]
+    )[0]?.[0];
+
+    if (!topCategory) return products.slice(0, 3);
+
+    return products
+      .filter(
+        (product) =>
+          getCategoryName(product.category) === topCategory
+      )
+      .slice(0, 3);
+  }, [products, filters.category]);
 
   // UPDATE FILTER
   const updateFilter = (name, value) => {
@@ -367,28 +420,39 @@ const Marketplace = () => {
     const id = String(productId);
     const isSaved = wishlistIds.includes(id);
 
-    setWishlistIds((previous) =>
-      isSaved
-        ? previous.filter((item) => item !== id)
-        : [...previous, id]
-    );
-
     try {
+      let response;
+
       if (isSaved) {
-        await api.delete(`/wishlist/${id}`);
+        response = await api.delete(`/wishlist/${id}`);
       } else {
-        await api.post("/wishlist", { productId: id });
+        response = await api.post("/wishlist", {
+          productId: id,
+        });
       }
+
+      console.log("WISHLIST API SUCCESS:", response.data);
+
+      if (isSaved) {
+        setWishlistIds((previous) =>
+          previous.filter((item) => item !== id)
+        );
+      } else {
+        setWishlistIds((previous) =>
+          previous.includes(id) ? previous : [...previous, id]
+        );
+      }
+
+      setError("");
     } catch (err) {
-      setWishlistIds((previous) =>
-        isSaved
-          ? [...previous, id]
-          : previous.filter((item) => item !== id)
+      console.error(
+        "WISHLIST API FAILED:",
+        err.response?.data || err
       );
 
       setError(
         err.response?.data?.message ||
-          "Unable to update wishlist."
+          "Unable to update wishlist. Please try again."
       );
     }
   };
@@ -418,6 +482,7 @@ const Marketplace = () => {
 
   return (
     <main className="marketplace-page">
+      {/* HERO */}
       <section className="marketplace-hero">
         <div className="marketplace-hero-content">
           <span className="marketplace-eyebrow">
@@ -479,6 +544,7 @@ const Marketplace = () => {
         </div>
       </section>
 
+      {/* MARKETPLACE CONTENT */}
       <section className="marketplace-content">
         <div className="marketplace-heading-row">
           <div>
@@ -498,14 +564,20 @@ const Marketplace = () => {
             onClick={() => setFiltersOpen(!filtersOpen)}
             type="button"
           >
-            {filtersOpen ? <X size={17} /> : <SlidersHorizontal size={17} />}
+            {filtersOpen ? (
+              <X size={17} />
+            ) : (
+              <SlidersHorizontal size={17} />
+            )}
             Filters
+
             {activeFilterCount > 0 && (
               <span>{activeFilterCount}</span>
             )}
           </button>
         </div>
 
+        {/* TOOLBAR */}
         <div className="marketplace-toolbar">
           <div className="marketplace-category-chips">
             <button
@@ -539,6 +611,7 @@ const Marketplace = () => {
 
           <label className="marketplace-sort">
             <ArrowUpDown size={15} />
+
             <select
               value={filters.sort}
               onChange={(event) =>
@@ -554,20 +627,24 @@ const Marketplace = () => {
           </label>
         </div>
 
+        {/* CATEGORY ERROR */}
         {categoryError && (
           <div className="marketplace-error">
             <AlertCircle size={17} />
             <span>{categoryError}</span>
+
             <button type="button" onClick={loadCategories}>
               Retry
             </button>
           </div>
         )}
 
+        {/* FILTER PANEL */}
         {filtersOpen && (
           <div className="marketplace-filter-panel">
             <div className="marketplace-filter-field">
               <label>Condition</label>
+
               <select
                 value={filters.condition}
                 onChange={(event) =>
@@ -577,7 +654,9 @@ const Marketplace = () => {
                 {CONDITIONS.map((condition) => (
                   <option
                     key={condition}
-                    value={condition === "All Conditions" ? "" : condition}
+                    value={
+                      condition === "All Conditions" ? "" : condition
+                    }
                   >
                     {condition}
                   </option>
@@ -587,6 +666,7 @@ const Marketplace = () => {
 
             <div className="marketplace-filter-field">
               <label>Listing Type</label>
+
               <select
                 value={filters.listingType}
                 onChange={(event) =>
@@ -603,6 +683,7 @@ const Marketplace = () => {
 
             <div className="marketplace-filter-field">
               <label>Minimum Price (₹)</label>
+
               <input
                 type="number"
                 min="0"
@@ -616,6 +697,7 @@ const Marketplace = () => {
 
             <div className="marketplace-filter-field">
               <label>Maximum Price (₹)</label>
+
               <input
                 type="number"
                 min="0"
@@ -629,6 +711,7 @@ const Marketplace = () => {
 
             <div className="marketplace-filter-field">
               <label>College</label>
+
               <input
                 type="text"
                 placeholder="Search college"
@@ -641,6 +724,7 @@ const Marketplace = () => {
 
             <div className="marketplace-filter-field">
               <label>City</label>
+
               <input
                 type="text"
                 placeholder="Search city"
@@ -662,19 +746,164 @@ const Marketplace = () => {
           </div>
         )}
 
+        {/* PRODUCT ERROR */}
         {error && (
           <div className="marketplace-error">
             <AlertCircle size={17} />
             <span>{error}</span>
+
             <button type="button" onClick={loadProducts}>
               Retry
             </button>
           </div>
         )}
 
+        {/* SMART PICKS — PREMIUM DISCOVERY */}
+        {!loading && smartPicks.length > 0 && (
+          <section className="smart-picks-section">
+            <div className="smart-picks-banner">
+              <div className="smart-picks-banner-content">
+                <div className="smart-picks-kicker">
+                  <Sparkles size={14} />
+                  <span>THE CAMPUS EDIT</span>
+                </div>
+
+                <h2>
+                  Good finds.
+                  <br />
+                  <span>Better deals.</span>
+                </h2>
+
+                <p>
+                  Discover student favourites and little finds
+                  worth adding to your campus life.
+                </p>
+
+                <div className="smart-picks-banner-bottom">
+                  <span className="smart-picks-live-dot" />
+                  <span>Curated marketplace discoveries</span>
+                </div>
+              </div>
+
+              <div className="smart-picks-banner-art">
+                <div className="smart-picks-orbit orbit-one" />
+                <div className="smart-picks-orbit orbit-two" />
+
+                <div className="smart-picks-art-circle">
+                  <ShoppingBag size={66} strokeWidth={1.3} />
+                  <Sparkles
+                    className="smart-picks-art-sparkle"
+                    size={25}
+                  />
+                </div>
+
+                <span className="smart-picks-floating-tag">
+                  <Sparkles size={13} />
+                  Good stuff only
+                </span>
+              </div>
+
+              <div className="smart-picks-banner-number">
+                01 / DISCOVER
+              </div>
+            </div>
+
+            <div className="smart-picks-content">
+              <div className="smart-picks-heading">
+                <div>
+                  <span className="smart-picks-eyebrow">
+                    SELECTED FOR YOU
+                  </span>
+
+                  <h3>
+                    Worth a look<span>.</span>
+                  </h3>
+
+                  <p>
+                    Interesting finds from your student marketplace.
+                  </p>
+                </div>
+
+                <div className="smart-picks-count">
+                  <Sparkles size={15} />
+                  <span>{smartPicks.length} picks</span>
+                </div>
+              </div>
+
+              <div className="smart-picks-grid">
+                {smartPicks.map((product, index) => {
+                  const image = product.images?.[0];
+
+                  return (
+                    <Link
+                      to={`/product/${product._id}`}
+                      className="smart-pick-card"
+                      key={product._id}
+                    >
+                      <div className="smart-pick-image">
+                        {image ? (
+                          <img
+                            src={getImageUrl(image)}
+                            alt={product.title}
+                            loading="lazy"
+                          />
+                        ) : (
+                          <div className="smart-pick-placeholder">
+                            <Package size={38} />
+                            <span>Campus find</span>
+                          </div>
+                        )}
+
+                        <span className="smart-pick-index">
+                          0{index + 1}
+                        </span>
+
+                        <span className="smart-pick-view">
+                          <ArrowUpRight size={19} />
+                        </span>
+                      </div>
+
+                      <div className="smart-pick-info">
+                        <div className="smart-pick-category-row">
+                          <span>
+                            {getCategoryName(product.category)}
+                          </span>
+
+                          <Sparkles size={13} />
+                        </div>
+
+                        <h4>{product.title}</h4>
+
+                        <div className="smart-pick-bottom">
+                          <div>
+                            <small>AVAILABLE AT</small>
+
+                            <strong>
+                              {formatPrice(product.price)}
+                            </strong>
+                          </div>
+
+                          <span className="smart-pick-shop">
+                            Explore <ArrowUpRight size={15} />
+                          </span>
+                        </div>
+                      </div>
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* LOADING / EMPTY / PRODUCTS */}
         {loading ? (
           <div className="marketplace-loading">
-            <LoaderCircle size={34} className="marketplace-spin" />
+            <LoaderCircle
+              size={34}
+              className="marketplace-spin"
+            />
+
             <p>Finding the best student deals...</p>
           </div>
         ) : products.length === 0 ? (
@@ -682,16 +911,20 @@ const Marketplace = () => {
             <div>
               <Search size={32} />
             </div>
+
             <h3>No products found</h3>
+
             <p>
               Try changing your search or removing some filters.
             </p>
+
             <button type="button" onClick={clearFilters}>
               Clear all filters
             </button>
           </div>
         ) : (
           <>
+            {/* PRODUCT GRID */}
             <div className="marketplace-product-grid">
               {products.map((product) => {
                 const image = product.images?.[0];
@@ -729,7 +962,9 @@ const Marketplace = () => {
                         className={`marketplace-wishlist-button ${
                           isWishlisted ? "saved" : ""
                         }`}
-                        onClick={() => toggleWishlist(product._id)}
+                        onClick={() =>
+                          toggleWishlist(product._id)
+                        }
                         aria-label={
                           isWishlisted
                             ? "Remove from wishlist"
@@ -738,7 +973,11 @@ const Marketplace = () => {
                       >
                         <Heart
                           size={18}
-                          fill={isWishlisted ? "currentColor" : "none"}
+                          fill={
+                            isWishlisted
+                              ? "currentColor"
+                              : "none"
+                          }
                         />
                       </button>
 
@@ -749,9 +988,7 @@ const Marketplace = () => {
 
                     <div className="marketplace-product-info">
                       <span className="marketplace-product-category">
-                        {typeof product.category === "object"
-                          ? product.category?.name
-                          : product.category}
+                        {getCategoryName(product.category)}
                       </span>
 
                       <Link
@@ -762,10 +999,15 @@ const Marketplace = () => {
                       </Link>
 
                       <div className="marketplace-product-price-row">
-                        <strong>{formatPrice(product.price)}</strong>
+                        <strong>
+                          {formatPrice(product.price)}
+                        </strong>
+
                         {Number(product.originalPrice) >
                           Number(product.price) && (
-                          <del>{formatPrice(product.originalPrice)}</del>
+                          <del>
+                            {formatPrice(product.originalPrice)}
+                          </del>
                         )}
                       </div>
 
@@ -812,11 +1054,14 @@ const Marketplace = () => {
               })}
             </div>
 
+            {/* PAGINATION */}
             {pagination.pages > 1 && (
               <div className="marketplace-pagination">
                 <button
                   type="button"
-                  onClick={() => goToPage(pagination.page - 1)}
+                  onClick={() =>
+                    goToPage(pagination.page - 1)
+                  }
                   disabled={pagination.page <= 1}
                 >
                   <ChevronLeft size={17} />
@@ -830,8 +1075,12 @@ const Marketplace = () => {
 
                 <button
                   type="button"
-                  onClick={() => goToPage(pagination.page + 1)}
-                  disabled={pagination.page >= pagination.pages}
+                  onClick={() =>
+                    goToPage(pagination.page + 1)
+                  }
+                  disabled={
+                    pagination.page >= pagination.pages
+                  }
                 >
                   Next
                   <ChevronRight size={17} />

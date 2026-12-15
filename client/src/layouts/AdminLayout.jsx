@@ -1,3 +1,4 @@
+
 import React from "react";
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import {
@@ -13,6 +14,7 @@ import {
   LogOut,
   ChevronRight,
 } from "lucide-react";
+
 import { useAuth } from "../context/AuthContext";
 import "./AdminLayout.css";
 
@@ -82,7 +84,11 @@ const AdminLayout = () => {
             <span>Back to Marketplace</span>
           </NavLink>
 
-          <button className="admin-logout-btn" onClick={handleLogout}>
+          <button
+            type="button"
+            className="admin-logout-btn"
+            onClick={handleLogout}
+          >
             <LogOut size={17} />
             <span>Logout</span>
           </button>

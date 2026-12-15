@@ -4,25 +4,22 @@
   display: flex;
   flex-direction: column;
   background: #faf9f6;
+  color: #29231f;
+  overflow-x: clip;
 }
 
 .main-layout-content {
   flex: 1;
   width: 100%;
   min-width: 0;
+  background: #faf9f6;
+  color: #29231f;
 }
 
-/* Smooth page rendering */
 .main-layout-content > * {
   min-width: 0;
 }
 
-/* Prevent horizontal overflow */
-.main-layout {
-  overflow-x: clip;
-}
-
-/* Responsive adjustments */
 @media (max-width: 768px) {
   .main-layout-content {
     width: 100%;

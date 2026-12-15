@@ -33,7 +33,12 @@ function getImageUrl(image) {
 
 function ProductCard({ product }) {
   const navigate = useNavigate();
-  const { user, isAuthenticated, loading: authLoading } = useAuth();
+
+  const {
+    user,
+    isAuthenticated,
+    loading: authLoading,
+  } = useAuth();
 
   const [isWishlisted, setIsWishlisted] = useState(false);
   const [wishlistLoading, setWishlistLoading] = useState(false);
@@ -46,10 +51,12 @@ function ProductCard({ product }) {
     condition,
     category,
     college,
-    isExchangeAvailable,
+    listingType,
   } = product;
 
-  const image = getImageUrl(product.image || product.images?.[0]);
+  const image = getImageUrl(
+    product.image || product.images?.[0]
+  );
 
   useEffect(() => {
     let active = true;
@@ -61,10 +68,14 @@ function ProductCard({ product }) {
       }
 
       try {
-        const response = await api.get(`/wishlist/check/${_id}`);
+        const response = await api.get(
+          `/wishlist/check/${_id}`
+        );
 
         if (active) {
-          setIsWishlisted(Boolean(response.data?.isWishlisted));
+          setIsWishlisted(
+            Boolean(response.data?.isWishlisted)
+          );
         }
       } catch (error) {
         console.error(
@@ -99,6 +110,7 @@ function ProductCard({ product }) {
         await api.post("/wishlist", {
           productId: _id,
         });
+
         setIsWishlisted(true);
       }
     } catch (error) {
@@ -109,7 +121,7 @@ function ProductCard({ product }) {
 
       window.alert(
         error.response?.data?.message ||
-        "Could not update wishlist. Please try again."
+          "Could not update wishlist. Please try again."
       );
     } finally {
       setWishlistLoading(false);
@@ -120,6 +132,10 @@ function ProductCard({ product }) {
     typeof category === "object"
       ? category?.name
       : category;
+
+  const isExchangeAvailable = ["exchange", "both"].includes(
+    String(listingType || "").toLowerCase()
+  );
 
   return (
     <article className="product-card">
@@ -136,7 +152,9 @@ function ProductCard({ product }) {
 
         <button
           type="button"
-          className={`product-wishlist ${isWishlisted ? "saved" : ""}`}
+          className={`product-wishlist ${
+            isWishlisted ? "saved" : ""
+          }`}
           aria-label={
             isWishlisted
               ? "Remove from wishlist"
@@ -158,7 +176,8 @@ function ProductCard({ product }) {
 
         {isExchangeAvailable && (
           <span className="exchange-tag">
-            <Repeat2 size={13} /> Exchange
+            <Repeat2 size={13} />
+            Exchange
           </span>
         )}
       </div>
@@ -168,7 +187,10 @@ function ProductCard({ product }) {
           {categoryName || "College Essentials"}
         </span>
 
-        <Link to={`/product/${_id}`} className="product-title">
+        <Link
+          to={`/product/${_id}`}
+          className="product-title"
+        >
           {title}
         </Link>
 

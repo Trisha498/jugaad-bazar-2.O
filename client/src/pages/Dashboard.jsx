@@ -8,13 +8,9 @@ import {
   Heart,
   Repeat2,
   Plus,
-  Search,
   TrendingUp,
   Leaf,
   Clock3,
-  BookOpen,
-  Calculator,
-  Laptop,
   CheckCircle2,
   Sparkles,
 } from "lucide-react";
@@ -87,7 +83,7 @@ const recommendations = [
     price: "₹250",
     originalPrice: "₹450",
     condition: "Good condition",
-    icon: BookOpen,
+    image: "/images/engineering-mathematics.jpg",
     color: "orange",
   },
   {
@@ -97,7 +93,7 @@ const recommendations = [
     price: "₹550",
     originalPrice: "₹850",
     condition: "Like new",
-    icon: Calculator,
+    image: "/images/scientific-calculator.jpg",
     color: "blue",
   },
   {
@@ -107,7 +103,7 @@ const recommendations = [
     price: "₹300",
     originalPrice: "₹500",
     condition: "Good condition",
-    icon: Laptop,
+    image: "/images/laptop-stand.jpg",
     color: "purple",
   },
 ];
@@ -294,41 +290,41 @@ function Dashboard() {
         </div>
 
         <div className="dashboard-recommendation-grid">
-          {recommendations.map((product) => {
-            const Icon = product.icon;
+          {recommendations.map((product) => (
+            <Link
+              to="/marketplace"
+              className="dashboard-recommendation-card"
+              key={product.id}
+            >
+              <div className={`dashboard-product-visual ${product.color}`}>
+                <span className="dashboard-product-category">
+                  {product.category}
+                </span>
 
-            return (
-              <Link
-                to="/marketplace"
-                className="dashboard-recommendation-card"
-                key={product.id}
-              >
-                <div className={`dashboard-product-visual ${product.color}`}>
-                  <span className="dashboard-product-category">
-                    {product.category}
-                  </span>
+                <img
+                  className="dashboard-product-image"
+                  src={product.image}
+                  alt={product.name}
+                />
 
-                  <Icon size={55} strokeWidth={1.4} />
+                <span className="dashboard-product-badge">
+                  STUDENT PICK
+                </span>
+              </div>
 
-                  <span className="dashboard-product-badge">
-                    STUDENT PICK
-                  </span>
+              <div className="dashboard-product-info">
+                <strong>{product.name}</strong>
+                <span className="dashboard-product-condition">
+                  {product.condition}
+                </span>
+
+                <div className="dashboard-product-pricing">
+                  <strong>{product.price}</strong>
+                  <span>{product.originalPrice}</span>
                 </div>
-
-                <div className="dashboard-product-info">
-                  <strong>{product.name}</strong>
-                  <span className="dashboard-product-condition">
-                    {product.condition}
-                  </span>
-
-                  <div className="dashboard-product-pricing">
-                    <strong>{product.price}</strong>
-                    <span>{product.originalPrice}</span>
-                  </div>
-                </div>
-              </Link>
-            );
-          })}
+              </div>
+            </Link>
+          ))}
         </div>
       </section>
 

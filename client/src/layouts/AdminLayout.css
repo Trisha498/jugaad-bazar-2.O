@@ -1,9 +1,18 @@
+
+/* =================================
+   ADMIN LAYOUT
+================================= */
+
 .admin-layout {
   min-height: 100vh;
   display: flex;
-  background: #f7f7f8;
-  color: #191919;
+  background: #faf9f6;
+  color: #29231f;
 }
+
+/* =================================
+   SIDEBAR
+================================= */
 
 .admin-sidebar {
   position: fixed;
@@ -15,8 +24,9 @@
   display: flex;
   flex-direction: column;
   padding: 25px 16px 18px;
-  background: #171717;
-  color: #fff;
+  background: #ffffff;
+  color: #29231f;
+  border-right: 1px solid #eee7e0;
   box-sizing: border-box;
 }
 
@@ -25,7 +35,7 @@
   align-items: center;
   gap: 11px;
   padding: 0 8px 30px;
-  border-bottom: 1px solid #303030;
+  border-bottom: 1px solid #eee7e0;
 }
 
 .admin-brand-icon {
@@ -33,20 +43,22 @@
   height: 43px;
   display: grid;
   place-items: center;
+  flex-shrink: 0;
   border-radius: 13px;
-  background: #f07832;
+  background: #ed6b32;
   color: #fff;
 }
 
 .admin-brand h2 {
   margin: 0 0 4px;
+  color: #29231f;
   font-size: 16px;
   font-weight: 800;
   letter-spacing: -0.4px;
 }
 
-.admin-brand span {
-  color: #f07832;
+.admin-brand > div:last-child > span {
+  color: #ed6b32;
   font-size: 9px;
   font-weight: 800;
   letter-spacing: 1.5px;
@@ -54,7 +66,7 @@
 
 .admin-sidebar-label {
   padding: 27px 10px 12px;
-  color: #777;
+  color: #99918a;
   font-size: 9px;
   font-weight: 800;
   letter-spacing: 1.4px;
@@ -73,27 +85,27 @@
   gap: 12px;
   padding: 0 12px;
   border-radius: 9px;
-  color: #aaa;
+  color: #77716b;
   text-decoration: none;
   font-size: 12px;
   font-weight: 650;
-  transition: 0.2s ease;
+  transition: .2s ease;
 }
 
 .admin-nav-link:hover {
-  background: #272727;
-  color: #fff;
+  background: #f7f4f0;
+  color: #29231f;
 }
 
 .admin-nav-link.active {
-  background: rgba(240, 120, 50, 0.15);
-  color: #ff985e;
+  background: #fff0e7;
+  color: #df6029;
 }
 
 .admin-nav-arrow {
   margin-left: auto;
   opacity: 0;
-  transition: 0.2s ease;
+  transition: .2s ease;
 }
 
 .admin-nav-link.active .admin-nav-arrow,
@@ -101,13 +113,17 @@
   opacity: 1;
 }
 
+/* =================================
+   SIDEBAR BOTTOM
+================================= */
+
 .admin-sidebar-bottom {
   display: flex;
   flex-direction: column;
   gap: 7px;
   margin-top: auto;
   padding-top: 18px;
-  border-top: 1px solid #303030;
+  border-top: 1px solid #eee7e0;
 }
 
 .admin-back-link,
@@ -120,29 +136,34 @@
   border: 0;
   border-radius: 9px;
   background: transparent;
-  color: #aaa;
+  color: #77716b;
   text-decoration: none;
   font-family: inherit;
   font-size: 12px;
   font-weight: 650;
   cursor: pointer;
-  transition: 0.2s ease;
+  transition: .2s ease;
 }
 
 .admin-back-link:hover {
-  background: #272727;
-  color: #fff;
+  background: #f7f4f0;
+  color: #29231f;
 }
 
 .admin-logout-btn:hover {
-  background: rgba(220, 70, 70, 0.12);
-  color: #ff7777;
+  background: #fff0e7;
+  color: #d45b4f;
 }
+
+/* =================================
+   MAIN CONTENT
+================================= */
 
 .admin-main {
   width: calc(100% - 250px);
   min-height: 100vh;
   margin-left: 250px;
+  background: #faf9f6;
 }
 
 .admin-topbar {
@@ -151,13 +172,13 @@
   justify-content: space-between;
   align-items: center;
   padding: 0 35px;
-  border-bottom: 1px solid #ededed;
-  background: #fff;
+  border-bottom: 1px solid #eee7e0;
+  background: #ffffff;
   box-sizing: border-box;
 }
 
 .admin-topbar-label {
-  color: #f07832;
+  color: #ed6b32;
   font-size: 9px;
   font-weight: 800;
   letter-spacing: 1.5px;
@@ -165,7 +186,7 @@
 
 .admin-topbar p {
   margin: 4px 0 0;
-  color: #777;
+  color: #77716b;
   font-size: 12px;
 }
 
@@ -181,32 +202,39 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: #fff0e6;
-  color: #e66e2d;
+  background: #fff0e7;
+  color: #df6029;
   font-size: 15px;
   font-weight: 800;
 }
 
 .admin-topbar-user strong {
   display: block;
-  color: #292929;
+  color: #29231f;
   font-size: 12px;
 }
 
 .admin-topbar-user span {
   display: block;
   margin-top: 3px;
-  color: #999;
+  color: #77716b;
   font-size: 10px;
 }
 
 .admin-page-content {
   width: 100%;
   max-width: 1500px;
+  min-height: calc(100vh - 76px);
   margin: 0 auto;
   padding: 32px 35px;
   box-sizing: border-box;
+  background: #faf9f6;
+  color: #29231f;
 }
+
+/* =================================
+   TABLET
+================================= */
 
 @media (max-width: 900px) {
   .admin-sidebar {
@@ -226,6 +254,10 @@
     padding: 0 20px;
   }
 }
+
+/* =================================
+   MOBILE
+================================= */
 
 @media (max-width: 650px) {
   .admin-sidebar {
@@ -268,6 +300,7 @@
   }
 
   .admin-page-content {
+    min-height: calc(100vh - 65px);
     padding: 22px 13px;
   }
 
